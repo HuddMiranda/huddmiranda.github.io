@@ -164,18 +164,19 @@
   .caso .ver-telas:hover { text-decoration: underline; }
 
   /* Telas */
-  .abas { display: inline-flex; background: var(--superficie-2); border-radius: 10px; padding: 4px; gap: 4px; }
-  .abas button { font: inherit; font-weight: 600; font-size: 15px; border: 0; background: transparent; color: var(--texto); padding: 8px 18px; border-radius: 7px; cursor: pointer; }
-  .abas button[aria-selected="true"] { background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra); }
+  .sistema-cabeca { max-width: 1000px; margin: 0 auto 20px; }
+  #telas-rh { margin-top: 64px; padding-top: 40px; border-top: 1px dashed var(--linha); }
+  .sistema-cabeca h3 { font-size: clamp(22px, 2.8vw, 28px); font-weight: 700; margin-bottom: 4px; }
+  .sistema-cabeca p:last-child { color: var(--suave); margin: 0; max-width: 70ch; }
+  .rotulo.proprio { color: var(--ambar); }
   .galeria { display: grid; grid-template-columns: 1fr; gap: 34px; max-width: 1000px; margin: 0 auto; }
-  .galeria[hidden] { display: none; }
   .galeria figure { margin: 0; }
   .galeria button.miniatura { all: unset; cursor: zoom-in; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--linha); box-shadow: var(--sombra); background: var(--superficie); transition: transform .2s, border-color .2s; }
   .galeria button.miniatura:hover { transform: translateY(-2px); border-color: var(--acento); }
   .galeria button.miniatura:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
   .galeria figcaption { font-size: 15px; color: var(--suave); margin-top: 9px; }
   .galeria figcaption b { color: var(--tinta); }
-  .aviso-telas { font-size: 14px; color: var(--suave); margin-top: 18px; }
+  .aviso-telas { font-size: 14px; color: var(--suave); margin: 28px auto 0; max-width: 1000px; }
 
   dialog.zoom { border: 0; padding: 0; background: transparent; max-width: min(1400px, 96vw); max-height: 94vh; }
   dialog.zoom::backdrop { background: rgba(8, 14, 17, .82); }
@@ -250,7 +251,8 @@
     <a class="marca" href="#inicio"><i>HM</i>Hudson Miranda</a>
     <nav class="menu" aria-label="Seções">
       <a href="#casos">Casos</a>
-      <a href="#telas">Telas</a>
+      <a href="#telas-sgt">SGT</a>
+      <a href="#telas-rh">RH</a>
       <a href="#trajetoria">Trajetória</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -264,7 +266,7 @@
     <div>
       <h1>Hudson Miranda</h1>
       <div class="cargo">Desenvolvedor Full Stack · .NET · React · AWS</div>
-      <p class="lead">Desenvolvo e mantenho o <strong>SGT</strong>, sistema web de gestão tributária usado por 13 prefeituras do Ceará: API em C#/.NET com PostgreSQL, telas em React, integrações com a Receita Federal e a NFS-e Nacional, e a infraestrutura na AWS. Também criei o <strong>RH</strong>, plataforma de gestão de pessoas para empresas CLT. Trabalho da regra de negócio ao deploy.</p>
+      <p class="lead">Desenvolvo e mantenho o <strong>SGT</strong>, sistema web de gestão tributária usado por 13 prefeituras do Ceará: API em C#/.NET com PostgreSQL, telas em React, integrações com a Receita Federal e a NFS-e Nacional, e a infraestrutura na AWS. Também criei o <a href="#telas-rh"><strong>RH</strong></a>, plataforma de gestão de pessoas para empresas CLT. Trabalho da regra de negócio ao deploy.</p>
       <div class="acoes">
         <a class="botao principal" href="curriculo.pdf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
@@ -381,7 +383,7 @@
           <div>
             <div class="decisao"><p><b>Decisão:</b> uma versão só para todos os clientes, com parâmetros por prefeitura em vez de código por cliente. Cálculo e impressão de IPTU em fila, porque o lote passava do limite de 60 s do CDN.</p></div>
             <div class="resultado"><p><b>Resultado:</b> 13 prefeituras em produção, baixa de guias automática pelo banco e PIX, e arrecadação acompanhada no dia.</p></div>
-            <a class="ver-telas" href="#telas" data-aba="sgt">Ver telas do SGT →</a>
+            <a class="ver-telas" href="#telas-sgt">Ver telas do SGT →</a>
           </div>
         </div>
       </article>
@@ -484,7 +486,7 @@
           <div>
             <div class="decisao"><p><b>Decisão:</b> o isolamento entre empresas fica no banco (filtro global do EF Core), não em cada tela, e todo endpoint tem teste de integração provando que a empresa A não vê os dados da empresa B. A folha não é calculada aqui: o sistema prepara os eventos e entrega para a contabilidade.</p></div>
             <div class="resultado"><p><b>Resultado:</b> do cadastro ao recrutamento numa plataforma só, com LGPD (exportação dos dados e exclusão automática de candidatos) e auditoria que não pode ser alterada.</p></div>
-            <a class="ver-telas" href="#telas" data-aba="rh">Ver telas do RH →</a>
+            <a class="ver-telas" href="#telas-rh">Ver telas do RH →</a>
           </div>
         </div>
       </article>
@@ -499,13 +501,15 @@
         <p class="rotulo">Telas</p>
         <h2>Os sistemas funcionando</h2>
       </div>
-      <div class="abas" role="tablist" aria-label="Sistema">
-        <button role="tab" id="aba-sgt" aria-controls="galeria-sgt" aria-selected="true">SGT</button>
-        <button role="tab" id="aba-rh" aria-controls="galeria-rh" aria-selected="false" tabindex="-1">RH</button>
-      </div>
+      <p>Clique numa tela para ampliar.</p>
     </div>
 
-    <div class="galeria" id="galeria-sgt" role="tabpanel" aria-labelledby="aba-sgt">
+    <div class="sistema-cabeca" id="telas-sgt">
+      <p class="rotulo">SGT · em produção</p>
+      <h3>Gestão tributária para 13 prefeituras</h3>
+      <p>O sistema interno das prefeituras e o portal do cidadão.</p>
+    </div>
+    <div class="galeria" id="galeria-sgt">
       <figure>
         <button class="miniatura" type="button"><img src="img/sgt-painel.jpg" width="1568" height="560" loading="lazy" alt="Página inicial do SGT com cartões de arrecadação, débitos, dívida ativa e acordos, gráfico de arrecadação mensal e distribuição por tributo"></button>
         <figcaption><b>Página inicial.</b> Arrecadação do mês e do dia, débitos em aberto, dívida ativa e acordos, com a arrecadação do ano por mês e por tributo.</figcaption>
@@ -520,7 +524,12 @@
       </figure>
     </div>
 
-    <div class="galeria" id="galeria-rh" role="tabpanel" aria-labelledby="aba-rh" hidden>
+    <div class="sistema-cabeca" id="telas-rh">
+      <p class="rotulo proprio">RH · projeto próprio</p>
+      <h3>Plataforma de gestão de pessoas</h3>
+      <p>Visão do RH (início, ponto e pré-folha) e do colaborador (registrar ponto e assinar documentos), na empresa de demonstração.</p>
+    </div>
+    <div class="galeria" id="galeria-rh">
       <figure>
         <button class="miniatura" type="button"><img src="img/rh-inicio.jpg" width="1440" height="795" loading="lazy" alt="Início do RH com mural, documentos para assinar, aprovações pendentes, férias para programar e equipe"></button>
         <figcaption><b>Início do RH.</b> O que pede atenção hoje: documentos para assinar, férias aguardando aprovação e períodos a vencer, além do mural da empresa.</figcaption>
@@ -543,7 +552,7 @@
       </figure>
     </div>
 
-    <p class="aviso-telas">O código do SGT e do RH é privado. As telas são de ambientes de teste, com dados fictícios. Clique numa tela para ampliar.</p>
+    <p class="aviso-telas">O código do SGT e do RH é privado. As telas são de ambientes de teste, com dados fictícios.</p>
   </div>
 </section>
 
@@ -634,28 +643,6 @@
 
 <script>
   (function () {
-    var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-    function escolher(chave, focar) {
-      abas.forEach(function (aba) {
-        var ativa = aba.id === 'aba-' + chave;
-        aba.setAttribute('aria-selected', ativa ? 'true' : 'false');
-        aba.tabIndex = ativa ? 0 : -1;
-        document.getElementById(aba.getAttribute('aria-controls')).hidden = !ativa;
-        if (ativa && focar) aba.focus();
-      });
-    }
-    abas.forEach(function (aba, i) {
-      aba.addEventListener('click', function () { escolher(aba.id.replace('aba-', '')); });
-      aba.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        var proxima = abas[(i + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length];
-        escolher(proxima.id.replace('aba-', ''), true);
-      });
-    });
-    document.querySelectorAll('[data-aba]').forEach(function (link) {
-      link.addEventListener('click', function () { escolher(link.getAttribute('data-aba')); });
-    });
-
     var zoom = document.getElementById('zoom');
     var zoomImg = document.getElementById('zoom-img');
     var zoomLegenda = document.getElementById('zoom-legenda');
