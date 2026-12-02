@@ -152,6 +152,7 @@
   .chips span { font-family: var(--f-mono); font-size: 12px; background: var(--superficie-2); color: var(--tinta); border-radius: 6px; padding: 3px 8px; }
   .caso .contexto { color: var(--suave); max-width: 80ch; }
   .caso-corpo { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; margin-top: 6px; }
+  .caso-corpo > div { min-width: 0; }
   .caso h4 { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin: 0 0 8px; font-weight: 500; }
   .caso ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
   .caso li { position: relative; padding-left: 16px; }
@@ -161,6 +162,11 @@
   .decisao b, .resultado b { color: var(--tinta); }
   .resultado { border-left: 3px solid var(--ambar); padding: 2px 0 2px 12px; }
   .caso .ver-telas { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: none; }
+  code { font-family: var(--f-mono); font-size: .84em; background: var(--superficie-2); color: var(--tinta); border-radius: 4px; padding: 1px 5px; }
+  .codigo { margin: 0; background: #0f1c23; color: #d3e0e7; border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; font-family: var(--f-mono); font-size: 13px; line-height: 1.55; overflow-x: auto; }
+  .codigo b { color: #74d3c3; font-weight: 500; }
+  .codigo .c { color: #8a9ca8; }
+  .nota-codigo { font-size: 14px; color: var(--suave); margin: 8px 0 0; }
   .caso .ver-telas:hover { text-decoration: underline; }
 
   /* Telas */
@@ -265,8 +271,8 @@
   <div class="envoltorio">
     <div>
       <h1>Hudson Miranda</h1>
-      <div class="cargo">Desenvolvedor Full Stack · .NET · React · AWS</div>
-      <p class="lead">Desenvolvo e mantenho o <strong>SGT</strong>, sistema web de gestão tributária usado por 13 prefeituras do Ceará: API em C#/.NET com PostgreSQL, telas em React, integrações com a Receita Federal e a NFS-e Nacional, e a infraestrutura na AWS. Também criei o <a href="#telas-rh"><strong>RH</strong></a>, plataforma de gestão de pessoas para empresas CLT. Trabalho da regra de negócio ao deploy.</p>
+      <div class="cargo">Desenvolvedor Full Stack · .NET · SQL · React · AWS</div>
+      <p class="lead">Desenvolvo e mantenho o <strong>SGT</strong>, sistema web de gestão tributária usado por 13 prefeituras do Ceará: API em C#/.NET, <a href="#caso-sql"><strong>SQL avançado</strong></a> em PostgreSQL, telas em React, integrações com a Receita Federal e a NFS-e Nacional, e a infraestrutura na AWS. Também criei o <a href="#telas-rh"><strong>RH</strong></a>, plataforma de gestão de pessoas para empresas CLT. Trabalho da regra de negócio ao deploy.</p>
       <div class="acoes">
         <a class="botao principal" href="curriculo.pdf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
@@ -298,7 +304,8 @@
       </div>
     </div>
     <dl class="stack">
-      <dt>Back-end</dt><dd>C# / .NET (ASP.NET Core, minimal APIs, Identity, Entity Framework Core), PostgreSQL, workers em fila, relatórios DevExpress, xUnit e MSTest</dd>
+      <dt>Back-end</dt><dd>C# / .NET (ASP.NET Core, minimal APIs, Identity, Entity Framework Core), workers em fila, relatórios DevExpress, xUnit e MSTest</dd>
+      <dt>SQL avançado</dt><dd>PostgreSQL e SQL Server: CTEs, funções de janela, <code>LATERAL</code>, <code>DISTINCT ON</code>, upsert, índices, gatilhos e funções em PL/pgSQL, cargas em massa e migração de dados legados</dd>
       <dt>Front-end</dt><dd>React, TypeScript, DevExtreme, Mantine, Tailwind, Vite</dd>
       <dt>Nuvem e entrega</dt><dd>AWS (EC2 com Auto Scaling, S3, CloudFront, filas, RDS), Terraform, Docker, GitHub Actions</dd>
       <dt>Integrações</dt><dd>NFS-e Nacional (ADN) com certificado A1, Simples Nacional, CIB/Sinter, PIX, protesto em cartório, consulta processual (DataJud)</dd>
@@ -357,7 +364,7 @@
         <p class="rotulo">Casos</p>
         <h2>Problemas reais, do contexto ao resultado</h2>
       </div>
-      <p>Quatro frentes do SGT, em produção nas prefeituras, e um projeto próprio.</p>
+      <p>Cinco frentes do SGT, em produção nas prefeituras, e um projeto próprio.</p>
     </div>
 
     <div class="casos">
@@ -384,6 +391,49 @@
             <div class="decisao"><p><b>Decisão:</b> uma versão só para todos os clientes, com parâmetros por prefeitura em vez de código por cliente. Cálculo e impressão de IPTU em fila, porque o lote passava do limite de 60 s do CDN.</p></div>
             <div class="resultado"><p><b>Resultado:</b> 13 prefeituras em produção, baixa de guias automática pelo banco e PIX, e arrecadação acompanhada no dia.</p></div>
             <a class="ver-telas" href="#telas-sgt">Ver telas do SGT →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="caso" id="caso-sql">
+        <div class="caso-topo">
+          <div>
+            <div class="tipo">Dados · SQL avançado</div>
+            <h3>Dados e SQL em produção</h3>
+          </div>
+          <div class="chips"><span>PostgreSQL</span><span>SQL Server</span><span>PL/pgSQL</span><span>Funções de janela</span></div>
+        </div>
+        <p class="contexto">Dívidas vindas do sistema antigo, registros duplicados e bases públicas grandes para cruzar com o cadastro, tudo num banco único com 13 prefeituras trabalhando ao mesmo tempo.</p>
+        <div class="caso-corpo">
+          <div>
+            <h4>O que fiz</h4>
+            <ul>
+              <li>Migração das dívidas ativas do sistema antigo para o SGT, com tabelas temporárias, <code>DISTINCT ON</code> e conferência antes e depois.</li>
+              <li>Carga da base de CNPJs da Receita Federal e dos arquivos do Simples Nacional, com upsert (<code>ON CONFLICT</code>) e índices para o cruzamento com o cadastro.</li>
+              <li>Limpeza de CDAs e dívidas duplicadas com <code>ROW_NUMBER()</code>, e simulações de inscrição e prescrição em SQL, analíticas e por exercício, com CTEs e <code>LATERAL</code>.</li>
+              <li>Gatilhos e funções em PL/pgSQL para regras do DAM (situação da guia e pagamento parcial).</li>
+            </ul>
+            <div class="decisao" style="margin-top:14px"><p><b>Regra:</b> mudança em dado de produção só por script que pode rodar de novo, em transação, mexendo só no que ainda precisa e terminando com uma consulta de conferência.</p></div>
+          </div>
+          <div>
+            <h4>Exemplo: área do lote pelos vértices</h4>
+<pre class="codigo"><span class="c">-- coordenadas UTM; fórmula do polígono (shoelace)</span>
+<b>WITH</b> v <b>AS</b> (
+  <b>SELECT</b> imovel_id, norte, este,
+    coalesce(lead(norte) <b>OVER</b> w,
+             first_value(norte) <b>OVER</b> w) <b>AS</b> n2,
+    coalesce(lead(este) <b>OVER</b> w,
+             first_value(este) <b>OVER</b> w) <b>AS</b> e2
+  <b>FROM</b> imoveis_vertices
+  <b>WINDOW</b> w <b>AS</b> (<b>PARTITION BY</b> imovel_id
+               <b>ORDER BY</b> ordem)
+)
+<b>SELECT</b> imovel_id,
+  round(abs(sum(este*n2 - e2*norte))/2, 2) <b>AS</b> area_m2,
+  round(sum(sqrt((e2-este)^2 + (n2-norte)^2)), 2)
+    <b>AS</b> perimetro_m
+<b>FROM</b> v <b>GROUP BY</b> imovel_id;</pre>
+            <p class="nota-codigo">Usado para conferir a área do terreno no cadastro imobiliário a partir do memorial do agrimensor.</p>
           </div>
         </div>
       </article>
