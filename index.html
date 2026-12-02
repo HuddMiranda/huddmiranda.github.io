@@ -81,7 +81,7 @@
   h1, h2, h3 { font-family: var(--f-display); color: var(--tinta); line-height: 1.12; margin: 0; text-wrap: balance; }
   p { margin: 0 0 12px; }
   a { color: var(--acento); }
-  img { max-width: 100%; display: block; }
+  img { max-width: 100%; height: auto; display: block; }
   :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
   .envoltorio { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
   .rotulo { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); margin: 0 0 10px; }
@@ -167,10 +167,9 @@
   .abas { display: inline-flex; background: var(--superficie-2); border-radius: 10px; padding: 4px; gap: 4px; }
   .abas button { font: inherit; font-weight: 600; font-size: 15px; border: 0; background: transparent; color: var(--texto); padding: 8px 18px; border-radius: 7px; cursor: pointer; }
   .abas button[aria-selected="true"] { background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra); }
-  .galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .galeria { display: grid; grid-template-columns: 1fr; gap: 34px; max-width: 1000px; margin: 0 auto; }
   .galeria[hidden] { display: none; }
   .galeria figure { margin: 0; }
-  .galeria figure.larga { grid-column: 1 / -1; }
   .galeria button.miniatura { all: unset; cursor: zoom-in; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--linha); box-shadow: var(--sombra); background: var(--superficie); transition: transform .2s, border-color .2s; }
   .galeria button.miniatura:hover { transform: translateY(-2px); border-color: var(--acento); }
   .galeria button.miniatura:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
@@ -224,7 +223,6 @@
     .caso-corpo, .trajetoria, .contato { grid-template-columns: 1fr; }
     .contato .acoes { justify-content: flex-start; }
     .modo { grid-template-columns: 1fr; }
-    .galeria { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     body { font-size: 16px; }
@@ -508,7 +506,7 @@
     </div>
 
     <div class="galeria" id="galeria-sgt" role="tabpanel" aria-labelledby="aba-sgt">
-      <figure class="larga">
+      <figure>
         <button class="miniatura" type="button"><img src="img/sgt-painel.jpg" width="1568" height="560" loading="lazy" alt="Página inicial do SGT com cartões de arrecadação, débitos, dívida ativa e acordos, gráfico de arrecadação mensal e distribuição por tributo"></button>
         <figcaption><b>Página inicial.</b> Arrecadação do mês e do dia, débitos em aberto, dívida ativa e acordos, com a arrecadação do ano por mês e por tributo.</figcaption>
       </figure>
@@ -523,7 +521,7 @@
     </div>
 
     <div class="galeria" id="galeria-rh" role="tabpanel" aria-labelledby="aba-rh" hidden>
-      <figure class="larga">
+      <figure>
         <button class="miniatura" type="button"><img src="img/rh-inicio.jpg" width="1440" height="795" loading="lazy" alt="Início do RH com mural, documentos para assinar, aprovações pendentes, férias para programar e equipe"></button>
         <figcaption><b>Início do RH.</b> O que pede atenção hoje: documentos para assinar, férias aguardando aprovação e períodos a vencer, além do mural da empresa.</figcaption>
       </figure>
