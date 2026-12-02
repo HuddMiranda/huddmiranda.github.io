@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hudson Miranda · Desenvolvedor Full Stack</title>
+<meta name="description" content="Desenvolvedor full stack (.NET, React, AWS). Sistema de gestão tributária usado por 13 prefeituras do Ceará e uma plataforma própria de gestão de pessoas.">
+<meta property="og:title" content="Hudson Miranda · Desenvolvedor Full Stack">
+<meta property="og:description" content=".NET, React e AWS: gestão tributária para 13 prefeituras do Ceará e uma plataforma própria de RH.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='white'%3EHM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=JetBrains+Mono:wght@500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --fundo: #f5f7f7;
+    --superficie: #ffffff;
+    --superficie-2: #eef3f3;
+    --tinta: #13212b;
+    --texto: #33434f;
+    --suave: #64737f;
+    --linha: #dbe3e6;
+    --acento: #0f766e;
+    --acento-forte: #0b5e58;
+    --acento-suave: #e1f1ee;
+    --ambar: #b45309;
+    --ambar-suave: #fbeedd;
+    --sombra: 0 1px 2px rgba(19, 33, 43, .06), 0 8px 24px rgba(19, 33, 43, .07);
+    --svg-caixa: #ffffff;
+    --svg-neutra: #f0f4f5;
+    --sobre-acento: #ffffff;
+
+    --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --f-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --fundo: #0d1518;
+      --superficie: #142025;
+      --superficie-2: #1a2a30;
+      --tinta: #e9f0f2;
+      --texto: #c2cfd4;
+      --suave: #8c9ea6;
+      --linha: #263840;
+      --acento: #45b9a9;
+      --acento-forte: #6fcfc1;
+      --acento-suave: #12302c;
+      --ambar: #e2a35d;
+      --ambar-suave: #33240f;
+      --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .35);
+      --svg-caixa: #142025;
+      --svg-neutra: #1a2a30;
+      --sobre-acento: #07201d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --fundo: #0d1518;
+    --superficie: #142025;
+    --superficie-2: #1a2a30;
+    --tinta: #e9f0f2;
+    --texto: #c2cfd4;
+    --suave: #8c9ea6;
+    --linha: #263840;
+    --acento: #45b9a9;
+    --acento-forte: #6fcfc1;
+    --acento-suave: #12302c;
+    --ambar: #e2a35d;
+    --ambar-suave: #33240f;
+    --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .35);
+    --svg-caixa: #142025;
+    --svg-neutra: #1a2a30;
+    --sobre-acento: #07201d;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--f-texto); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--f-display); color: var(--tinta); line-height: 1.12; margin: 0; text-wrap: balance; }
+  p { margin: 0 0 12px; }
+  a { color: var(--acento); }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
+  .envoltorio { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .rotulo { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); margin: 0 0 10px; }
+
+  /* Navegação */
+  .topo { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--fundo) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
+  .topo .envoltorio { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+  .marca { font-family: var(--f-display); font-weight: 650; color: var(--tinta); text-decoration: none; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+  .marca i { width: 28px; height: 28px; border-radius: 8px; background: var(--acento); color: #fff; font-style: normal; font-size: 12px; font-weight: 750; display: grid; place-items: center; letter-spacing: .02em; }
+  .menu { display: flex; gap: 22px; }
+  .menu a { color: var(--texto); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .menu a:hover { color: var(--acento); }
+
+  /* Abertura */
+  .abertura { padding: 64px 0 44px; }
+  .abertura .envoltorio { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+  .abertura h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 750; letter-spacing: -.02em; }
+  .abertura .cargo { font-family: var(--f-mono); font-size: 14px; color: var(--acento); margin: 14px 0 18px; }
+  .abertura .lead { font-size: 19.5px; color: var(--tinta); max-width: 62ch; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .botao { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 9px; font-weight: 600; font-size: 15.5px; text-decoration: none; border: 1px solid var(--linha); color: var(--tinta); background: var(--superficie); transition: border-color .15s, transform .15s; }
+  .botao:hover { border-color: var(--acento); transform: translateY(-1px); }
+  .botao.principal { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+  .botao svg { width: 17px; height: 17px; }
+
+  .cartao-pessoa { background: var(--superficie); border: 1px solid var(--linha); border-radius: 18px; padding: 22px; box-shadow: var(--sombra); }
+  .cartao-pessoa img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 3px solid var(--acento-suave); margin-bottom: 14px; }
+  .fatos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin: 0; }
+  .fatos div { margin: 0; }
+  .fatos dt { font-family: var(--f-display); font-size: 30px; font-weight: 750; color: var(--tinta); line-height: 1; font-variant-numeric: tabular-nums; }
+  .fatos dd { margin: 4px 0 0; font-size: 13.5px; color: var(--suave); line-height: 1.35; }
+  .cartao-pessoa .local { border-top: 1px solid var(--linha); margin-top: 16px; padding-top: 12px; font-size: 14.5px; color: var(--suave); }
+
+  /* Seções */
+  section.bloco { padding: 56px 0; border-top: 1px solid var(--linha); }
+  .bloco-cabeca { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; flex-wrap: wrap; }
+  .bloco-cabeca h2 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 700; letter-spacing: -.01em; }
+  .bloco-cabeca p { max-width: 52ch; color: var(--suave); margin: 0; }
+
+  .stack { display: grid; grid-template-columns: 170px 1fr; gap: 10px 24px; margin: 0; }
+  .stack dt { font-weight: 700; color: var(--tinta); }
+  .stack dd { margin: 0; }
+
+  /* Arquitetura */
+  .arquitetura { background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; padding: 20px; margin-top: 30px; }
+  .arquitetura h3 { font-size: 20px; margin-bottom: 4px; }
+  .arquitetura .rolagem { overflow-x: auto; margin: 10px -4px 0; padding: 0 4px; }
+  .arquitetura svg { min-width: 680px; width: 100%; height: auto; display: block; }
+  .arquitetura svg text { font-family: var(--f-texto); }
+  .arquitetura .t1 { fill: var(--tinta); font-weight: 700; font-size: 13px; }
+  .arquitetura .t2 { fill: var(--suave); font-size: 11.5px; }
+  .arquitetura .cx { fill: var(--svg-caixa); stroke: var(--tinta); }
+  .arquitetura .cx-neutra { fill: var(--svg-neutra); stroke: var(--linha); }
+  .arquitetura .cx-acento { fill: var(--acento-suave); stroke: var(--acento); }
+  .arquitetura .cx-ambar { fill: var(--ambar-suave); stroke: var(--ambar); }
+  .arquitetura .seta { stroke: var(--suave); stroke-width: 1.4; }
+  .arquitetura .ponta { fill: var(--suave); }
+  .arquitetura .legenda { font-size: 14.5px; color: var(--suave); margin: 10px 0 0; }
+
+  /* Casos */
+  .casos { display: grid; gap: 18px; }
+  .caso { background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; padding: 26px 28px; }
+  .caso-topo { display: flex; justify-content: space-between; gap: 16px; align-items: start; flex-wrap: wrap; margin-bottom: 8px; }
+  .caso .tipo { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); margin-bottom: 6px; }
+  .caso .tipo.proprio { color: var(--ambar); }
+  .caso h3 { font-size: 25px; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font-family: var(--f-mono); font-size: 12px; background: var(--superficie-2); color: var(--tinta); border-radius: 6px; padding: 3px 8px; }
+  .caso .contexto { color: var(--suave); max-width: 80ch; }
+  .caso-corpo { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; margin-top: 6px; }
+  .caso h4 { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin: 0 0 8px; font-weight: 500; }
+  .caso ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .caso li { position: relative; padding-left: 16px; }
+  .caso li::before { content: ""; position: absolute; left: 0; top: .78em; width: 7px; height: 2px; background: var(--acento); }
+  .decisao { background: var(--acento-suave); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+  .decisao p, .resultado p { margin: 0; }
+  .decisao b, .resultado b { color: var(--tinta); }
+  .resultado { border-left: 3px solid var(--ambar); padding: 2px 0 2px 12px; }
+  .caso .ver-telas { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: none; }
+  .caso .ver-telas:hover { text-decoration: underline; }
+
+  /* Telas */
+  .abas { display: inline-flex; background: var(--superficie-2); border-radius: 10px; padding: 4px; gap: 4px; }
+  .abas button { font: inherit; font-weight: 600; font-size: 15px; border: 0; background: transparent; color: var(--texto); padding: 8px 18px; border-radius: 7px; cursor: pointer; }
+  .abas button[aria-selected="true"] { background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra); }
+  .galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .galeria[hidden] { display: none; }
+  .galeria figure { margin: 0; }
+  .galeria figure.larga { grid-column: 1 / -1; }
+  .galeria button.miniatura { all: unset; cursor: zoom-in; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--linha); box-shadow: var(--sombra); background: var(--superficie); transition: transform .2s, border-color .2s; }
+  .galeria button.miniatura:hover { transform: translateY(-2px); border-color: var(--acento); }
+  .galeria button.miniatura:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+  .galeria figcaption { font-size: 15px; color: var(--suave); margin-top: 9px; }
+  .galeria figcaption b { color: var(--tinta); }
+  .aviso-telas { font-size: 14px; color: var(--suave); margin-top: 18px; }
+
+  dialog.zoom { border: 0; padding: 0; background: transparent; max-width: min(1400px, 96vw); max-height: 94vh; }
+  dialog.zoom::backdrop { background: rgba(8, 14, 17, .82); }
+  dialog.zoom img { max-width: 100%; max-height: 82vh; border-radius: 10px; margin: 0 auto; }
+  dialog.zoom p { color: #e6eef0; text-align: center; margin: 12px 0 0; font-size: 15px; }
+  dialog.zoom button { position: fixed; top: 16px; right: 18px; font: 600 15px var(--f-texto); color: #fff; background: rgba(255, 255, 255, .14); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+
+  /* Modo de trabalho */
+  .modo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .modo div { background: var(--superficie); border: 1px solid var(--linha); border-radius: 14px; padding: 18px 20px; }
+  .modo h3 { font-size: 19px; margin-bottom: 6px; }
+  .modo p { margin: 0; }
+
+  /* Trajetória */
+  .trajetoria { display: grid; grid-template-columns: 1fr 320px; gap: 40px; }
+  .linha-tempo { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--linha); }
+  .linha-tempo li { position: relative; padding: 0 0 26px 24px; }
+  .linha-tempo li:last-child { padding-bottom: 0; }
+  .linha-tempo li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--fundo); border: 2px solid var(--acento); }
+  .linha-tempo li.atual::before { background: var(--acento); }
+  .linha-tempo .periodo { font-family: var(--f-mono); font-size: 12.5px; color: var(--suave); }
+  .linha-tempo h3 { font-size: 20px; margin: 2px 0; }
+  .linha-tempo .empresa { color: var(--suave); margin-bottom: 6px; }
+  .linha-tempo p { margin: 0; }
+  .formacao { background: var(--superficie); border: 1px solid var(--linha); border-radius: 14px; padding: 20px; align-self: start; }
+  .formacao h3 { font-size: 18px; margin-bottom: 10px; }
+  .formacao p { font-size: 15.5px; }
+  .formacao p:last-child { margin: 0; }
+
+  /* Contato */
+  .contato { background: var(--tinta); color: var(--fundo); border-radius: 20px; padding: 38px 40px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+  .contato h2 { color: var(--fundo); font-size: clamp(26px, 3.4vw, 34px); }
+  .contato p { color: color-mix(in srgb, var(--fundo) 78%, transparent); margin: 8px 0 0; }
+  .contato .acoes { margin: 0; justify-content: flex-end; }
+  .contato .botao { background: transparent; color: var(--fundo); border-color: color-mix(in srgb, var(--fundo) 35%, transparent); }
+  .contato .botao.principal { background: var(--fundo); color: var(--tinta); border-color: var(--fundo); }
+  footer { padding: 28px 0 40px; font-size: 14px; color: var(--suave); }
+  footer .envoltorio { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .abertura .envoltorio { grid-template-columns: 1fr; gap: 32px; }
+    .cartao-pessoa { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+    .cartao-pessoa img { margin: 0; width: 92px; height: 92px; }
+    .cartao-pessoa .local { grid-column: 1 / -1; margin-top: 0; }
+    .caso-corpo, .trajetoria, .contato { grid-template-columns: 1fr; }
+    .contato .acoes { justify-content: flex-start; }
+    .modo { grid-template-columns: 1fr; }
+    .galeria { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .envoltorio { padding: 0 16px; }
+    .menu { display: none; }
+    .abertura { padding: 40px 0 32px; }
+    .abertura .lead { font-size: 18px; }
+    .cartao-pessoa { grid-template-columns: 1fr; }
+    .stack { grid-template-columns: 1fr; gap: 2px; }
+    .stack dd { margin-bottom: 10px; }
+    .caso { padding: 20px 18px; }
+    .contato { padding: 28px 22px; }
+    section.bloco { padding: 44px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="envoltorio">
+    <a class="marca" href="#inicio"><i>HM</i>Hudson Miranda</a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#casos">Casos</a>
+      <a href="#telas">Telas</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="abertura">
+  <div class="envoltorio">
+    <div>
+      <h1>Hudson Miranda</h1>
+      <div class="cargo">Desenvolvedor Full Stack · .NET · React · AWS</div>
+      <p class="lead">Desenvolvo e mantenho o <strong>SGT</strong>, sistema web de gestão tributária usado por 13 prefeituras do Ceará: API em C#/.NET com PostgreSQL, telas em React, integrações com a Receita Federal e a NFS-e Nacional, e a infraestrutura na AWS. Também criei o <strong>RH</strong>, plataforma de gestão de pessoas para empresas CLT. Trabalho da regra de negócio ao deploy.</p>
+      <div class="acoes">
+        <a class="botao principal" href="curriculo.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          Baixar currículo
+        </a>
+        <a class="botao" href="portfolio.pdf" download>Portfólio em PDF</a>
+        <a class="botao" href="mailto:hudsonzm@gmail.com">hudsonzm@gmail.com</a>
+      </div>
+    </div>
+    <aside class="cartao-pessoa" aria-label="Resumo">
+      <img src="img/foto.jpg" alt="Foto de Hudson Miranda" width="112" height="112">
+      <dl class="fatos">
+        <div><dt>13</dt><dd>prefeituras usando o SGT</dd></div>
+        <div><dt>15</dt><dd>módulos numa base única</dd></div>
+        <div><dt>4+</dt><dd>anos em sistemas de gestão</dd></div>
+        <div><dt>C1</dt><dd>inglês avançado</dd></div>
+      </dl>
+      <div class="local">Fortaleza - CE · aberto a vagas de full stack</div>
+    </aside>
+  </div>
+</section>
+
+<section class="bloco" id="tecnologias">
+  <div class="envoltorio">
+    <div class="bloco-cabeca">
+      <div>
+        <p class="rotulo">Tecnologias</p>
+        <h2>O que uso no dia a dia</h2>
+      </div>
+    </div>
+    <dl class="stack">
+      <dt>Back-end</dt><dd>C# / .NET (ASP.NET Core, minimal APIs, Identity, Entity Framework Core), PostgreSQL, workers em fila, relatórios DevExpress, xUnit e MSTest</dd>
+      <dt>Front-end</dt><dd>React, TypeScript, DevExtreme, Mantine, Tailwind, Vite</dd>
+      <dt>Nuvem e entrega</dt><dd>AWS (EC2 com Auto Scaling, S3, CloudFront, filas, RDS), Terraform, Docker, GitHub Actions</dd>
+      <dt>Integrações</dt><dd>NFS-e Nacional (ADN) com certificado A1, Simples Nacional, CIB/Sinter, PIX, protesto em cartório, consulta processual (DataJud)</dd>
+      <dt>Também trabalhei com</dt><dd>GeneXus 16 e Ruby on Rails, em sistemas de gestão municipal na Intersol (2023–2026)</dd>
+    </dl>
+
+    <div class="arquitetura">
+      <h3>Como o SGT é montado</h3>
+      <div class="rolagem">
+        <svg viewBox="0 0 720 190" role="img" aria-label="Servidores da prefeitura e contribuintes acessam o site em CloudFront e S3, que chama a API .NET; a API grava no PostgreSQL e manda trabalhos pesados para workers em fila, que falam com NFS-e Nacional, Receita, banco e cartórios.">
+          <defs>
+            <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ponta" d="M0 0 L10 5 L0 10 z"/></marker>
+          </defs>
+          <rect class="cx-neutra" x="6" y="18" width="150" height="46" rx="8"/>
+          <text class="t1" x="81" y="37" text-anchor="middle">Servidores da prefeitura</text>
+          <text class="t2" x="81" y="53" text-anchor="middle">SGT em React</text>
+          <rect class="cx-neutra" x="6" y="122" width="150" height="46" rx="8"/>
+          <text class="t1" x="81" y="141" text-anchor="middle">Contribuintes</text>
+          <text class="t2" x="81" y="157" text-anchor="middle">Portal em React</text>
+          <rect class="cx" x="196" y="70" width="120" height="46" rx="8"/>
+          <text class="t1" x="256" y="89" text-anchor="middle">CloudFront + S3</text>
+          <text class="t2" x="256" y="105" text-anchor="middle">site estático</text>
+          <rect class="cx-acento" x="356" y="18" width="150" height="58" rx="8"/>
+          <text class="t1" x="431" y="40" text-anchor="middle">API .NET</text>
+          <text class="t2" x="431" y="56" text-anchor="middle">EC2 com Auto Scaling</text>
+          <text class="t2" x="431" y="69" text-anchor="middle">por prefeitura, com perfis</text>
+          <rect class="cx-acento" x="356" y="112" width="150" height="58" rx="8"/>
+          <text class="t1" x="431" y="134" text-anchor="middle">Workers em fila</text>
+          <text class="t2" x="431" y="150" text-anchor="middle">IPTU, impressão, notas,</text>
+          <text class="t2" x="431" y="163" text-anchor="middle">arquivos da Receita</text>
+          <rect class="cx" x="546" y="18" width="168" height="58" rx="8"/>
+          <text class="t1" x="630" y="42" text-anchor="middle">PostgreSQL</text>
+          <text class="t2" x="630" y="58" text-anchor="middle">base única, várias prefeituras</text>
+          <rect class="cx-ambar" x="546" y="112" width="168" height="58" rx="8"/>
+          <text class="t1" x="630" y="134" text-anchor="middle">Serviços externos</text>
+          <text class="t2" x="630" y="150" text-anchor="middle">NFS-e Nacional, Receita,</text>
+          <text class="t2" x="630" y="163" text-anchor="middle">banco (PIX), cartórios</text>
+          <line class="seta" x1="156" y1="41" x2="194" y2="84" marker-end="url(#seta)"/>
+          <line class="seta" x1="156" y1="145" x2="194" y2="104" marker-end="url(#seta)"/>
+          <line class="seta" x1="316" y1="86" x2="354" y2="52" marker-end="url(#seta)"/>
+          <line class="seta" x1="431" y1="76" x2="431" y2="110" marker-end="url(#seta)"/>
+          <line class="seta" x1="506" y1="47" x2="544" y2="47" marker-end="url(#seta)"/>
+          <line class="seta" x1="506" y1="141" x2="544" y2="141" marker-end="url(#seta)"/>
+          <line class="seta" x1="506" y1="120" x2="560" y2="78" marker-end="url(#seta)"/>
+        </svg>
+      </div>
+      <p class="legenda">Infraestrutura descrita em Terraform; cada versão marcada no GitHub dispara o deploy (imagens Docker e troca gradual das máquinas, sem parar o sistema).</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="casos">
+  <div class="envoltorio">
+    <div class="bloco-cabeca">
+      <div>
+        <p class="rotulo">Casos</p>
+        <h2>Problemas reais, do contexto ao resultado</h2>
+      </div>
+      <p>Quatro frentes do SGT, em produção nas prefeituras, e um projeto próprio.</p>
+    </div>
+
+    <div class="casos">
+      <article class="caso">
+        <div class="caso-topo">
+          <div>
+            <div class="tipo">Produto · em produção</div>
+            <h3>SGT: gestão tributária de ponta a ponta</h3>
+          </div>
+          <div class="chips"><span>C#/.NET</span><span>EF Core</span><span>PostgreSQL</span><span>React</span><span>DevExpress</span></div>
+        </div>
+        <p class="contexto">Prefeituras pequenas e médias com cadastro, lançamento, arrecadação e cobrança em sistemas antigos e planilhas, guia baixada à mão e dívida que prescrevia sem cobrança.</p>
+        <div class="caso-corpo">
+          <div>
+            <h4>O que fiz</h4>
+            <ul>
+              <li>Evolução de um sistema legado para web: API .NET e telas em React sobre uma base PostgreSQL única para várias prefeituras.</li>
+              <li>Módulos de cadastro imobiliário, IPTU, ISS, ITBI, alvarás, arrecadação com PIX, dívida ativa, fiscalização, protocolos e procuradoria.</li>
+              <li>Permissões por tela e por ação (perfis e liberação individual), com a mesma regra conferida na API e na tela.</li>
+              <li>Relatórios e documentos oficiais (certidões, alvarás, carnês de IPTU) com validação pública por código e QR.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="decisao"><p><b>Decisão:</b> uma versão só para todos os clientes, com parâmetros por prefeitura em vez de código por cliente. Cálculo e impressão de IPTU em fila, porque o lote passava do limite de 60 s do CDN.</p></div>
+            <div class="resultado"><p><b>Resultado:</b> 13 prefeituras em produção, baixa de guias automática pelo banco e PIX, e arrecadação acompanhada no dia.</p></div>
+            <a class="ver-telas" href="#telas" data-aba="sgt">Ver telas do SGT →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="caso">
+        <div class="caso-topo">
+          <div>
+            <div class="tipo">Integração</div>
+            <h3>Integração com a NFS-e Nacional</h3>
+          </div>
+          <div class="chips"><span>.NET</span><span>Certificado A1</span><span>XML assinado</span><span>Rotinas agendadas</span></div>
+        </div>
+        <p class="contexto">Com a nota fiscal de serviço nacional, as notas passaram a ficar no Ambiente de Dados Nacional; sem buscá-las e conferi-las, a prefeitura perde a visão do ISS.</p>
+        <div class="caso-corpo">
+          <div>
+            <h4>O que fiz</h4>
+            <ul>
+              <li>Cliente do Ambiente Nacional com certificado digital A1, seguindo o leiaute e as notas técnicas oficiais (incluindo a NT 009, em vigor em 12/2026).</li>
+              <li>Recebimento diário das notas do município e emissão da nota avulsa pela prefeitura, com retenções calculadas pelas regras.</li>
+              <li>Auditoria automática: ISS retido de fora, deduções e local de incidência pela LC 116, com relatórios para a fiscalização.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="decisao"><p><b>Decisão:</b> seguir a documentação oficial à risca e traduzir as falhas do serviço nacional (como o 503) em mensagens que o servidor entende, em vez de erro técnico.</p></div>
+            <div class="resultado"><p><b>Resultado:</b> notas recebidas e conferidas todo dia sem depender de alguém lembrar.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="caso">
+        <div class="caso-topo">
+          <div>
+            <div class="tipo">Portal do cidadão</div>
+            <h3>Portal do contribuinte com conta própria</h3>
+          </div>
+          <div class="chips"><span>React</span><span>API .NET</span><span>Segurança</span><span>PIX</span></div>
+        </div>
+        <p class="contexto">Fila no balcão para tirar certidão, segunda via e abrir pedidos, e a necessidade de deixar o contribuinte falar com a prefeitura pela internet sem abrir brecha para qualquer pessoa.</p>
+        <div class="caso-corpo">
+          <div>
+            <h4>O que fiz</h4>
+            <ul>
+              <li>Portal com a identidade de cada município: certidões com validação pública, segunda via com PIX, consulta de débitos e guia do ISS.</li>
+              <li>Conta do contribuinte ligada ao cadastro da prefeitura: só cria conta quem já é contribuinte ou tem empresa no município.</li>
+              <li>E-mail confirmado por código (validade e limite de tentativas), bloqueio após senhas erradas, limite de envios, sessão com prazo e token guardado só como hash SHA-256.</li>
+              <li>Protocolos pelo portal, com tramitação entre setores no SGT e só quem é do setor recebendo.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="decisao"><p><b>Decisão:</b> sessão própria do portal, separada do login do sistema interno, e a mesma regra de acesso conferida na API, não só na tela.</p></div>
+            <div class="resultado"><p><b>Resultado:</b> o contribuinte resolve pela internet o que antes exigia ir à prefeitura.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="caso">
+        <div class="caso-topo">
+          <div>
+            <div class="tipo">Infraestrutura</div>
+            <h3>Nuvem, entrega contínua e observabilidade</h3>
+          </div>
+          <div class="chips"><span>AWS</span><span>Terraform</span><span>Docker</span><span>GitHub Actions</span></div>
+        </div>
+        <p class="contexto">Um servidor único, publicação manual e pouca visibilidade quando algo falhava em produção.</p>
+        <div class="caso-corpo">
+          <div>
+            <h4>O que fiz</h4>
+            <ul>
+              <li>Migração para a AWS com a infraestrutura em Terraform: API e workers em EC2 com Auto Scaling, front em S3 com CloudFront, filas para trabalhos pesados e banco gerenciado.</li>
+              <li>Fluxo de versões: PR por mudança, tag semântica e deploy automático com troca gradual das máquinas.</li>
+              <li>Painel de observabilidade por tela e registro de acessos e exportações, dentro de uma revisão de LGPD.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="decisao"><p><b>Problema real resolvido:</b> o CDN transformava respostas 403 e 404 da API em uma página HTML com status 200, e telas mostravam "sucesso" numa operação recusada. Troquei o tratamento de erro por uma função no CloudFront que só serve o site para rotas de página.</p></div>
+            <div class="resultado"><p><b>Resultado:</b> publicações frequentes, todas sem parar o sistema.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="caso">
+        <div class="caso-topo">
+          <div>
+            <div class="tipo proprio">Projeto próprio</div>
+            <h3>RH: gestão de pessoas</h3>
+          </div>
+          <div class="chips"><span>.NET 10</span><span>PostgreSQL</span><span>React + TypeScript</span><span>Mantine</span><span>Docker</span></div>
+        </div>
+        <p class="contexto">Empresas pequenas e médias (CLT) com ponto, férias, documentos e benefícios espalhados em planilhas e sistemas diferentes, e o fechamento do mês digitado de novo no sistema de folha da contabilidade.</p>
+        <div class="caso-corpo">
+          <div>
+            <h4>O que fiz</h4>
+            <ul>
+              <li>SaaS para várias empresas: API em .NET 10 (monólito modular com minimal APIs e Identity) e telas em React com TypeScript, entregues numa imagem Docker só, com CI no GitHub Actions.</li>
+              <li>Colaboradores com histórico do contrato, férias com aprovação do gestor e alertas de vencimento, afastamentos e portais do colaborador e do gestor.</li>
+              <li>Ponto eletrônico pela Portaria 671: marcação nunca é alterada (a correção vira ajuste), numeração sequencial com hash encadeado, cerca virtual e espelho em PDF.</li>
+              <li>Holerite em lote com assinatura eletrônica (código por e-mail, trilha de auditoria e verificação pública), pré-folha exportada no arquivo de importação do Fortes Pessoal, avaliação 360°, pesquisa de clima anônima, SST e recrutamento com página pública de vagas.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="decisao"><p><b>Decisão:</b> o isolamento entre empresas fica no banco (filtro global do EF Core), não em cada tela, e todo endpoint tem teste de integração provando que a empresa A não vê os dados da empresa B. A folha não é calculada aqui: o sistema prepara os eventos e entrega para a contabilidade.</p></div>
+            <div class="resultado"><p><b>Resultado:</b> do cadastro ao recrutamento numa plataforma só, com LGPD (exportação dos dados e exclusão automática de candidatos) e auditoria que não pode ser alterada.</p></div>
+            <a class="ver-telas" href="#telas" data-aba="rh">Ver telas do RH →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="telas">
+  <div class="envoltorio">
+    <div class="bloco-cabeca">
+      <div>
+        <p class="rotulo">Telas</p>
+        <h2>Os sistemas funcionando</h2>
+      </div>
+      <div class="abas" role="tablist" aria-label="Sistema">
+        <button role="tab" id="aba-sgt" aria-controls="galeria-sgt" aria-selected="true">SGT</button>
+        <button role="tab" id="aba-rh" aria-controls="galeria-rh" aria-selected="false" tabindex="-1">RH</button>
+      </div>
+    </div>
+
+    <div class="galeria" id="galeria-sgt" role="tabpanel" aria-labelledby="aba-sgt">
+      <figure class="larga">
+        <button class="miniatura" type="button"><img src="img/sgt-painel.jpg" width="1568" height="560" loading="lazy" alt="Página inicial do SGT com cartões de arrecadação, débitos, dívida ativa e acordos, gráfico de arrecadação mensal e distribuição por tributo"></button>
+        <figcaption><b>Página inicial.</b> Arrecadação do mês e do dia, débitos em aberto, dívida ativa e acordos, com a arrecadação do ano por mês e por tributo.</figcaption>
+      </figure>
+      <figure>
+        <button class="miniatura" type="button"><img src="img/sgt-portal.jpg" width="1568" height="490" loading="lazy" alt="Portal do contribuinte com certidões negativas, segunda via, validação, impressão do IPTU, conta do contribuinte e protocolos"></button>
+        <figcaption><b>Portal do contribuinte.</b> Certidões, segunda via, validação de documentos e carnê do IPTU, além da conta própria para abrir e acompanhar protocolos.</figcaption>
+      </figure>
+      <figure>
+        <button class="miniatura" type="button"><img src="img/sgt-observabilidade.jpg" width="1568" height="685" loading="lazy" alt="Painel de observabilidade do SGT com usuários online, logins, falhas de login, acessos por dia e uso por hora"></button>
+        <figcaption><b>Observabilidade.</b> Uso por todas as prefeituras: sessões, falhas de login, acessos por dia e por hora, segurança e a fila da NFS-e Nacional.</figcaption>
+      </figure>
+    </div>
+
+    <div class="galeria" id="galeria-rh" role="tabpanel" aria-labelledby="aba-rh" hidden>
+      <figure class="larga">
+        <button class="miniatura" type="button"><img src="img/rh-inicio.jpg" width="1440" height="795" loading="lazy" alt="Início do RH com mural, documentos para assinar, aprovações pendentes, férias para programar e equipe"></button>
+        <figcaption><b>Início do RH.</b> O que pede atenção hoje: documentos para assinar, férias aguardando aprovação e períodos a vencer, além do mural da empresa.</figcaption>
+      </figure>
+      <figure>
+        <button class="miniatura" type="button"><img src="img/rh-ponto.jpg" width="1440" height="690" loading="lazy" alt="Gestão do ponto do dia com quem está trabalhando, quem está sem registro, afastamentos e férias"></button>
+        <figcaption><b>Ponto do dia.</b> Quem já registrou, quem está sem registro depois do horário, e quem está de férias ou afastado.</figcaption>
+      </figure>
+      <figure>
+        <button class="miniatura" type="button"><img src="img/rh-registrar-ponto.jpg" width="1440" height="625" loading="lazy" alt="Tela do colaborador para registrar o ponto, com relógio, jornada do dia e acesso ao espelho"></button>
+        <figcaption><b>Registrar ponto.</b> O colaborador marca pelo navegador ou celular; vale o horário do servidor, e a correção vira pedido de ajuste.</figcaption>
+      </figure>
+      <figure>
+        <button class="miniatura" type="button"><img src="img/rh-prefolha.jpg" width="1440" height="830" loading="lazy" alt="Pré-folha do mês com horas extras, atrasos e faltas por colaborador e avisos antes de fechar"></button>
+        <figcaption><b>Pré-folha.</b> Horas extras, faltas e atrasos vindos do ponto, com avisos do que impede o envio à contabilidade.</figcaption>
+      </figure>
+      <figure>
+        <button class="miniatura" type="button"><img src="img/rh-documentos.jpg" width="1440" height="510" loading="lazy" alt="Portal do colaborador com holerite e aditivo aguardando assinatura"></button>
+        <figcaption><b>Documentos para assinar.</b> Holerite e aditivo assinados pelo próprio colaborador, com código por e-mail e verificação pública.</figcaption>
+      </figure>
+    </div>
+
+    <p class="aviso-telas">O código do SGT e do RH é privado. As telas são de ambientes de teste, com dados fictícios. Clique numa tela para ampliar.</p>
+  </div>
+</section>
+
+<section class="bloco" id="modo">
+  <div class="envoltorio">
+    <div class="bloco-cabeca">
+      <div>
+        <p class="rotulo">Como eu trabalho</p>
+        <h2>Entregar sem quebrar o que já funciona</h2>
+      </div>
+    </div>
+    <div class="modo">
+      <div><h3>Teste antes de publicar</h3><p>Regra de negócio coberta por testes; mudança em dado de produção só com script que pode rodar de novo, com cópia e conferência.</p></div>
+      <div><h3>Entregas pequenas</h3><p>Um PR por mudança, revisado e publicado com tag de versão. Fica fácil saber o que entrou e quando.</p></div>
+      <div><h3>Documentação junto</h3><p>Tela nova sai com o manual on-line atualizado, escrito para quem usa, sem termos técnicos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="trajetoria">
+  <div class="envoltorio">
+    <div class="bloco-cabeca">
+      <div>
+        <p class="rotulo">Trajetória</p>
+        <h2>Do suporte ao full stack</h2>
+      </div>
+    </div>
+    <div class="trajetoria">
+      <ol class="linha-tempo">
+        <li class="atual">
+          <div class="periodo">06/2026 – atual</div>
+          <h3>Desenvolvedor Full Stack</h3>
+          <div class="empresa">Trimap · Fortaleza - CE</div>
+          <p>SGT, sistema de gestão tributária municipal: API em C#/.NET, telas em React, integração com a NFS-e Nacional, portal do contribuinte e infraestrutura na AWS.</p>
+        </li>
+        <li>
+          <div class="periodo">06/2023 – 05/2026</div>
+          <h3>Desenvolvedor Júnior</h3>
+          <div class="empresa">Intersol · Fortaleza - CE</div>
+          <p>Sistemas de gestão municipal em GeneXus 16 e Ruby on Rails, consultas SQL para os processos de IPTU, relatórios e dashboards em Power BI.</p>
+        </li>
+        <li>
+          <div class="periodo">04/2022 – 06/2023</div>
+          <h3>Suporte N2</h3>
+          <div class="empresa">Intersol · Fortaleza - CE</div>
+          <p>Diagnóstico de incidentes complexos pela análise de dados e logs, com documentação e acompanhamento das correções junto ao desenvolvimento.</p>
+        </li>
+      </ol>
+      <div class="formacao">
+        <h3>Formação</h3>
+        <p><b>Tecnólogo em Desenvolvimento de Jogos Digitais</b><br>Universidade Farias Brito · 2019–2022</p>
+        <p><b>Inglês</b> avançado (C1)</p>
+        <p><b>Cursos:</b> SQL, Power BI e Python para Análise de Dados</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="contato">
+  <div class="envoltorio">
+    <div class="contato">
+      <div>
+        <h2>Vamos conversar?</h2>
+        <p>Estou aberto a vagas de desenvolvedor full stack. O currículo completo está no PDF.</p>
+      </div>
+      <div class="acoes">
+        <a class="botao principal" href="mailto:hudsonzm@gmail.com">Enviar e-mail</a>
+        <a class="botao" href="curriculo.pdf" download>Baixar currículo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="envoltorio">
+    <span>Hudson Miranda · Desenvolvedor Full Stack · Fortaleza - CE</span>
+    <span>Telas de ambientes de teste, com dados fictícios.</span>
+  </div>
+</footer>
+
+<dialog class="zoom" id="zoom" aria-label="Tela ampliada">
+  <button type="button" id="fechar-zoom">Fechar ✕</button>
+  <img id="zoom-img" alt="">
+  <p id="zoom-legenda"></p>
+</dialog>
+
+<script>
+  (function () {
+    var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function escolher(chave, focar) {
+      abas.forEach(function (aba) {
+        var ativa = aba.id === 'aba-' + chave;
+        aba.setAttribute('aria-selected', ativa ? 'true' : 'false');
+        aba.tabIndex = ativa ? 0 : -1;
+        document.getElementById(aba.getAttribute('aria-controls')).hidden = !ativa;
+        if (ativa && focar) aba.focus();
+      });
+    }
+    abas.forEach(function (aba, i) {
+      aba.addEventListener('click', function () { escolher(aba.id.replace('aba-', '')); });
+      aba.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var proxima = abas[(i + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length];
+        escolher(proxima.id.replace('aba-', ''), true);
+      });
+    });
+    document.querySelectorAll('[data-aba]').forEach(function (link) {
+      link.addEventListener('click', function () { escolher(link.getAttribute('data-aba')); });
+    });
+
+    var zoom = document.getElementById('zoom');
+    var zoomImg = document.getElementById('zoom-img');
+    var zoomLegenda = document.getElementById('zoom-legenda');
+    document.querySelectorAll('.miniatura').forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        var img = botao.querySelector('img');
+        var legenda = botao.parentNode.querySelector('figcaption');
+        zoomImg.src = img.src;
+        zoomImg.alt = img.alt;
+        zoomLegenda.textContent = legenda ? legenda.textContent : '';
+        if (zoom.showModal) zoom.showModal(); else window.open(img.src, '_blank');
+      });
+    });
+    document.getElementById('fechar-zoom').addEventListener('click', function () { zoom.close(); });
+    zoom.addEventListener('click', function (e) { if (e.target === zoom) zoom.close(); });
+  })();
+</script>
+</body>
+</html>
